@@ -17,6 +17,18 @@
     arg = "capture=" + !!a.capture + "&coupon=" + !!a.coupon;
   }
   globalThis.$argument = arg;
+  // Surge $httpClient timeout is in seconds, Loon in milliseconds.
+  // Upstream sets timeout:18 (18s in Surge = 18ms in Loon, instant timeout).
+  ["get", "post", "head", "delete", "put", "options", "patch"].forEach(function (m) {
+    if (typeof $httpClient[m] !== "function") return;
+    var orig = $httpClient[m].bind($httpClient);
+    $httpClient[m] = function (opts, cb) {
+      if (opts && typeof opts === "object" && typeof opts.timeout === "number" && opts.timeout < 1000) {
+        opts = Object.assign({}, opts, { timeout: opts.timeout * 1000 });
+      }
+      return orig(opts, cb);
+    };
+  });
   $httpClient.get(upstream, function (err, res, body) {
     if (err || !body) {
       console.log("[拼多多 wrapper] 上游脚本下载失败: " + err);
