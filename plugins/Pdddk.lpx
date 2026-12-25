@@ -11,13 +11,13 @@ capture = switch,false,tag=获取Token,desc=开启后读取请求头更新登录
 coupon = switch,true,tag=消费券,desc=打卡后查询点亮进度并提醒兑换
 
 [Script]
-request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\//i then script("https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js", {${capture}, ${coupon}}) with tag="拼多多-网页", timeout=10
-request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\//i then script("https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js", {${capture}, ${coupon}}) with tag="拼多多-接口", timeout=10
-request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\//i then script("https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js", {${capture}, ${coupon}}) with tag="拼多多-移动端", timeout=10
+http-request ^https://m\.pinduoduo\.net/ script-path=https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js, argument={capture,coupon}, requires-body=false, timeout=10, tag=拼多多-网页
+http-request ^https://api\.pinduoduo\.com/api/ script-path=https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js, argument={capture,coupon}, requires-body=false, timeout=10, tag=拼多多-接口
+http-request ^https://mobile\.yangkeduo\.com/ script-path=https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js, argument={capture,coupon}, requires-body=false, timeout=10, tag=拼多多-移动端
 cron ${cron_time} then script("https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js", {${capture}, ${coupon}}) with tag="拼多多-每日打卡", timeout=100
 generic then script("https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js", {${capture}, ${coupon}}) with tag="拼多多-手动打卡", timeout=100
 generic then script("https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js", {${capture}, ${coupon}}) with tag="拼多多-消费券进度", timeout=25
-response if ${url} ~= /^https:\/\/m\.pinduoduo\.net\/proxy\/api\/api\/brand-sega\/(?:special-sale-coupon\/index|light-up\/(?:start_task|end_task))(?:\?|$)/i then script("https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js", {${capture}, ${coupon}}) with tag="拼多多-消费券回执", timeout=10, requires_body=true
+http-response ^https://m\.pinduoduo\.net/proxy/api/api/brand-sega/(?:special-sale-coupon/index|light-up/(?:start_task|end_task))(?:\?|$) script-path=https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js, argument={capture,coupon}, requires-body=true, timeout=10, tag=拼多多-消费券回执
 generic then script("https://raw.githubusercontent.com/ilovegua/muse-files/main/scripts/pdddk-wrapper.js", {${capture}, ${coupon}}) with tag="拼多多-检查状态", timeout=10
 
 [Mitm]
