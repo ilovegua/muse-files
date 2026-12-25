@@ -1,12 +1,16 @@
 #!name=吾爱破解签到
-#!desc=吾爱破解签到,可在BoxJS中做更详细的设置（BOBOLAOSHIV587 Rules 52PoJie.sgmodule 源转换；cron 签到脚本未转换，见文件末尾注释。获取 Cookie 说明：手动登录 https://www.52pojie.cn/home.php 如通知成功获取cookie，则可以使用此签到脚本。此脚本获取Cookie会多次触发，导致崩溃设备发热。获取一次Cookie后关闭MITM即可。）
+#!desc=吾爱破解签到,可在BoxJS中做更详细的设置。获取Cookie:打开「获取Cookie」开关，手动登录 https://www.52pojie.cn/home.php 通知成功后关掉开关（获取脚本多次触发可能发热），之后每天按签到时间自动签到。
 #!author=桂林仔Yuheng0101
-#!homepage=https://github.com/Yuheng0101/X
+#!homepage=https://www.52pojie.cn/
 #!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/miniColor/Image/Color/52pj.png
 
+[Argument]
+capture = switch,true,tag=获取Cookie,desc=开启时登录吾爱破解主页会抓取Cookie；获取成功后关掉，避免多次触发发热
+cron_time = input,"0 9 * * *",tag=签到时间,desc=按「分 时 日 月 周」填写五段，用空格分隔。0 9 * * * 为每天09:00
+
 [Script]
-http-request ^https:\/\/www\.52pojie\.cn\/home\.php\? script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/52PoJie/JS/52pojie.js, requires-body=false, tag=吾爱破解获取Cookie
-cron "0 9 * * *" script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/52PoJie/JS/52pojie.js, timeout=60, tag=吾爱破解签到
+request if ${url} ~= /^https:\/\/www\.52pojie\.cn\/home\.php\?/i && ${capture} == true then script("https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/52PoJie/JS/52pojie.js") with tag="吾爱破解获取Cookie"
+cron ${cron_time} then script("https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/52PoJie/JS/52pojie.js") with tag="吾爱破解签到", timeout=60
 
 [Mitm]
 hostname = www.52pojie.cn
