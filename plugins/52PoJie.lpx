@@ -6,6 +6,7 @@
 
 [Argument]
 capture = switch,true,tag=获取Cookie,desc=开启时登录吾爱破解主页会抓取Cookie；获取成功后关掉，避免多次触发发热
+
 cron_time = input,"0 9 * * *",tag=签到时间,desc=按「分 时 日 月 周」填写五段，用空格分隔。0 9 * * * 为每天09:00
 
 [Script]
