@@ -11,14 +11,14 @@ capture = switch,false,tag=获取Token,desc=开启后读取请求头更新登录
 coupon = switch,true,tag=消费券,desc=打卡后查询点亮进度并提醒兑换
 
 [Script]
-http-request ^https://m\.pinduoduo\.net/ script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js, argument="capture={capture}&coupon={coupon}", requires-body=false, timeout=5, tag=拼多多-网页
-http-request ^https://api\.pinduoduo\.com/api/ script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js, argument="capture={capture}&coupon={coupon}", requires-body=false, timeout=5, tag=拼多多-接口
-http-request ^https://mobile\.yangkeduo\.com/ script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js, argument="capture={capture}&coupon={coupon}", requires-body=false, timeout=5, tag=拼多多-移动端
-cron ${cron_time} then script("https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js", "coupon={coupon}") with tag="拼多多-每日打卡", timeout=100
-generic script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js, argument="coupon={coupon}", timeout=100, tag=拼多多-手动打卡
-generic script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js, argument="mode=coupon", timeout=25, tag=拼多多-消费券进度
-http-response ^https://m\.pinduoduo\.net/proxy/api/api/brand-sega/(?:special-sale-coupon/index|light-up/(?:start_task|end_task))(?:\?|$) script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js, argument="observe={coupon}", requires-body=true, timeout=5, tag=拼多多-消费券回执
-generic script-path=https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk-status.js, argument="capture={capture}&coupon={coupon}", timeout=5, tag=拼多多-检查状态
+request if ${url} ~= /^https:\/\/m\.pinduoduo\.net\//i then script("https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js", "capture=${capture}&coupon=${coupon}") with tag="拼多多-网页", timeout=5
+request if ${url} ~= /^https:\/\/api\.pinduoduo\.com\/api\//i then script("https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js", "capture=${capture}&coupon=${coupon}") with tag="拼多多-接口", timeout=5
+request if ${url} ~= /^https:\/\/mobile\.yangkeduo\.com\//i then script("https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js", "capture=${capture}&coupon=${coupon}") with tag="拼多多-移动端", timeout=5
+cron ${cron_time} then script("https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js", "coupon=${coupon}") with tag="拼多多-每日打卡", timeout=100
+generic then script("https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js", "coupon=${coupon}") with tag="拼多多-手动打卡", timeout=100
+generic then script("https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js", "mode=coupon") with tag="拼多多-消费券进度", timeout=25
+response if ${url} ~= /^https:\/\/m\.pinduoduo\.net\/proxy\/api\/api\/brand-sega\/(?:special-sale-coupon\/index|light-up\/(?:start_task|end_task))(?:\?|$)/i then script("https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk.js", "observe=${coupon}") with tag="拼多多-消费券回执", timeout=5, requires_body=true
+generic then script("https://raw.githubusercontent.com/Patato-H/rules/main/Surge/pdddk-status.js", "capture=${capture}&coupon=${coupon}") with tag="拼多多-检查状态", timeout=5
 
 [Mitm]
 hostname = m.pinduoduo.net, api.pinduoduo.com, mobile.yangkeduo.com
