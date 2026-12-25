@@ -1,0 +1,12 @@
+#!name=吾爱破解签到
+#!desc=吾爱破解签到,可在BoxJS中做更详细的设置（BOBOLAOSHIV587 Rules 52PoJie.sgmodule 源转换；cron 签到脚本未转换，见文件末尾注释。获取 Cookie 说明：手动登录 https://www.52pojie.cn/home.php 如通知成功获取cookie，则可以使用此签到脚本。此脚本获取Cookie会多次触发，导致崩溃设备发热。获取一次Cookie后关闭MITM即可。）
+#!author=桂林仔Yuheng0101
+#!homepage=https://github.com/Yuheng0101/X
+#!icon=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Icons/miniColor/Image/Color/52pj.png
+
+[Script]
+http-request ^https:\/\/www\.52pojie\.cn\/home\.php\? script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/52PoJie/JS/52pojie.js, requires-body=false, tag=吾爱破解获取Cookie
+cron "0 9 * * *" script-path=https://raw.githubusercontent.com/BOBOLAOSHIV587/Rules/main/Task/52PoJie/JS/52pojie.js, timeout=60, tag=吾爱破解签到
+
+[Mitm]
+hostname = www.52pojie.cn
