@@ -5,7 +5,9 @@
 
 [Argument]
 cron_time = input,"18 8 * * *",tag=打卡时间,desc=按「分 时 日 月 周」填写五段，用空格分隔。18 8 * * * 为每天08:18
+
 capture = switch,false,tag=获取Token,desc=开启后读取请求头更新登录信息；打开拼多多百亿补贴会员打卡页，收到成功通知后关掉
+
 coupon = switch,true,tag=消费券,desc=打卡后查询点亮进度并提醒兑换
 
 [Script]
